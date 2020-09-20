@@ -160,7 +160,7 @@ sudo apt-get install osmocom-nitb osmo-bts-trx osmo-trx-lms
 sudo systemctl stop osmo-bts-trx
 sudo systemctl disable osmo-bts-trx
 
-# Select LimeSDR or UHF by renaming the default config file. 
+# Select LimeSDR or UHD by renaming the default config file. 
 sudo mv /etc/osmocom/osmo-trx-lms.cfg /etc/osmocom/osmo-trx.cfg
 
 # Optional: I have prepared 3 config files for your reference, you don't have to use these files.
