@@ -1,25 +1,24 @@
-Table of Contents
-=================
+# Table of Contents
 
-  * [Introduction](#introduction)
-  * [Prerequisites](#prerequisites)
-    * [Linux Users](#linux-users)
-    * [USB 3.0 Connection to LimeSDR-USB](#usb-30-connection-to-limesdr-usb)
-    * [Usage of MyriadRF PPAs](#usage-of-myriadrf-ppas)
-    * [VirtualBox USB 3.0 Support](#virtualbox-usb-30-support)
-  * [Installation](#installation)
-    * [Common Packages](#common-packages)
-    * [USB rules for udev](#usb-rules-for-udev)
-    * [MyriadRF PPA](#myriadrf-ppa)
-    * [Updating to Latest LimeSDR Firmware](#updating-to-latest-limesdr-firmware)
-    * [Installing UHD and Soapy Libraries](#installing-uhd-and-soapy-libraries)
-    * [Installing osmo-nitb](#installing-osmo-nitb)
-    * [Compiling osmo-trx](#compiling-osmo-trx)
-  * [Configuration](#configuration)
-    * [Configuring osmo-nitb](#configuring-osmo-nitb)
-    * [Configuring osmo-bts-trx](#configuring-osmo-bts-trx)
-  * [Running the Network](#running-the-network)
-  * [Hints](#hints)
+- [Introduction](#introduction)
+- [Prerequisites](#prerequisites)
+  - [Linux Users](#linux-users)
+  - [USB 3.0 Connection to LimeSDR-USB](#usb-30-connection-to-limesdr-usb)
+  - [Usage of MyriadRF PPAs](#usage-of-myriadrf-ppas)
+  - [VirtualBox USB 3.0 Support](#virtualbox-usb-30-support)
+- [Installation](#installation)
+  - [Common Packages](#common-packages)
+  - [USB rules for udev](#usb-rules-for-udev)
+  - [MyriadRF PPA](#myriadrf-ppa)
+  - [Updating to Latest LimeSDR Firmware](#updating-to-latest-limesdr-firmware)
+  - [Installing Soapy Libraries](#installing-soapy-libraries)
+  - [Installing osmo-nitb](#installing-osmo-nitb)
+- [Configuration](#configuration)
+  - [Configuring osmo-nitb](#configuring-osmo-nitb)
+  - [Configuring osmo-bts-trx](#configuring-osmo-bts-trx)
+  - [Running the Network](#running-the-network)
+- [Hints](#hints)
+
 
 # Introduction
 
@@ -157,7 +156,7 @@ sudo apt-get update
 sudo apt-get install osmocom-nitb osmo-bts-trx osmo-trx-lms
 
 # You will need to manually stop and disable the osmo-bts-trx or the ports will be occupied by this service.
-# You might also need to reboot to make it affective
+# You might also need to reboot to make it effective
 sudo systemctl stop osmo-bts-trx
 sudo systemctl disable osmo-bts-trx
 
