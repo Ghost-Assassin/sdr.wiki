@@ -25,7 +25,7 @@ Table of Contents
 
 **NOTE**: Prior to actually running the network, please refer to the **CAUTION** note in the `Running` paragraph. Use the tutorial at your own risk!
 
-This wiki page describes what I did to run **osmo-nitb (Osmocom Network in the Box)** on a **LimeSDR-USB** board. I used Xubuntu 17.04 running inside a VirtualBox VM. The host box is Xubuntu 16.04 LTS. The setup can be replicated on a host machine.
+This wiki page describes what I did to run **osmo-nitb (Osmocom Network in the Box)** on a **LimeSDR-USB** board. I used **Xubuntu 18.04** running inside a VirtualBox VM. The host box is Xubuntu 16.04 LTS. The setup can be replicated on a host machine.
 
 The **osmo-nitb** project's page is located here: https://osmocom.org/projects/osmonitb/wiki/OsmoNITB
 
@@ -159,25 +159,24 @@ Device Address:
 
 ## Installing osmo-nitb
 
-The osmo-nitb software can be installed from the nightly Ubuntu 17.04 builds. 
+The osmo-nitb software can be installed from the nightly Ubuntu 18.04 builds. osmo-bts-trx now supports Limesdr, so no longer need to compile it from scratch. 
 
 References:
 
 https://osmocom.org/projects/cellular-infrastructure/wiki/Nightly_Builds
-https://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_17.04/
+https://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_18.04/
 
 To add the Osmocom repository, please execute the following steps:
 
 ```
-wget --https-only https://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_17.04/Release.key
+wget --https-only https://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_18.04/Release.key
 sha256sum Release.key
 # verify the SHA256 sum with the one on https://osmocom.org/projects/cellular-infrastructure/wiki/Nightly_Builds
 sudo apt-key add Release.key
 sudo su
-echo "deb http://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_17.04/ ./" > /etc/apt/sources.list.d/osmocom-nightly.list
+echo "deb http://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_18.04/ ./" > /etc/apt/sources.list.d/osmocom-nightly.list
 exit
 sudo apt-get update
-
 sudo apt-get install osmocom-nitb osmo-bts-trx
 ```
 
@@ -186,32 +185,6 @@ We are installing two Osmocom packages:
  * **osmocom-nitb** - the "network-in-the-box" packages - contains a full GSM core network (MSC, HLR, SMSC, etc.) and a Base Station Controller (BSC)
  * **osmo-bts-trx** - Base Transceiver Station (BTS) that works with the osmo-trx TRX software. The TRX software acts as a Layer 1 device (modem) using the LimeSDR.
 
-## Compiling osmo-trx
-
-The **osmo-trx** package is the Layer 1 implementation of a BTS TRX (modem). To support LimeSDR, we need to compile the patched version in MyriadRF's github page. To do so:
-
-First, install build dependencies:
-
-```
-sudo apt-get install debhelper libuhd-dev libusb-1.0-0-dev
-```
-
-Next, get code and build:
-
-```
-git clone https://github.com/myriadrf/osmo-trx.git
-cd osmo-trx
-dpkg-buildpackage -uc -us -d
-```
-
-NOTE: The '-d' option to the 'dpkg-buildpackage' command is needed to ignore the `hardening-wrapper` dependency - it is a deprecated package in Ubuntu 17.04 and is provided in another package.
-
-Finally, install the compiled deb package:
-
-```
-cd .. # go one directory above osmo-trx
-sudo dpkg -i ./osmo-trx_0.1.9_amd64.deb # change to relevant version
-```
 
 # Configuration
 
@@ -254,7 +227,7 @@ Please note the following lines:
 Now we are finally ready to run the network! Please execute in the given order.
 
 ```
-sudo osmo-trx -e # root needed for thread options set by the process
+sudo osmo-trx-lme# root needed for thread options set by the process
 
 osmo-nitb -c ./openbsc.cfg # change the path to your openbsc.cfg file
 
@@ -299,4 +272,4 @@ Once the 3 processes are running, please select `2G only` or similar on your mob
 
 # Hints
 
-When attached to the network, you can use the the ***#100#** USSD code to request your MSISDN (telephone number). Then, you can try calling other phones on the network or sending SMS messages to them.
+When attached to the network, you can use the ***#100#** USSD code to request your MSISDN (telephone number). Then, you can try calling other phones on the network or sending SMS messages to them.
