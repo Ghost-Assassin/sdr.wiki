@@ -54,7 +54,7 @@ The following paragraphs describe the steps needed on the machine that's going t
 
 ## Common Packages
 
-Please install the following packages:
+Not mandatory but suggested to install the following packages:
 
 `sudo apt-get install git g++ gcc make`
 
@@ -87,13 +87,20 @@ In order for the setup to work correctly and have a version match between the to
 
 Run it:
 
-`LimeSuiteGUI`
+`LimeUtil --update`
 
-Then, click on `Options -> Connection` and select your LimeSDR. When the connection has been established, click on `Modules -> Programming -> Program` and let the process finish.
+If the firmware of your device is the latest, you will see
 
-## Installing UHD and Soapy Libraries
+    Connected to [LimeSDR-USB [USB 3.0] 9081C05C32C37]
+    Existing firmware is same as update (4)
+    Existing gateware is same as update (2.23)
+    Firmware and Gateware update is not required.
+    Programming update complete!
 
-UHD and Soapy are described as follows by Ubuntu's package descriptions:
+## Installing Soapy Libraries
+UHD is no longer required, the LimeSDR is now supported natively. 
+
+Soapy are described as follows by Ubuntu's package descriptions:
 
 ```
 SoapySDR is a library providing a common interface to SDR (software
@@ -101,13 +108,7 @@ defined radio) hardware. Support for different hardware is added through
 external modules.
 ```
 
-```
-Both SoapySDR and the Universal Hardware Driver by Ettus Research projects
-provide libraries to access various software defined radio hardware through a
-common interface.
-```
-
-Therefore, SoapySDR will allow us to access LimeSDR through the Soapy API. In order for LimeSDR to act also as an UHD device, we will install an UHD module that will make our SoapySDR device act as an UHD device.
+Therefore, SoapySDR will allow us to access LimeSDR through the Soapy API. 
 
 The resulting stack is also briefly described here: http://osmocom.org/projects/osmotrx/wiki/LimeSDR
 
@@ -115,8 +116,6 @@ Begin by installing the following packages:
 
 ```
 sudo apt-get install soapysdr soapysdr-module-lms7
-sudo apt-get install uhd-soapysdr
-sudo apt-get install uhd-host # for the uhd_find_devices tool
 ```
 
 To verify that it works as expected, please execute:
@@ -127,35 +126,14 @@ To verify that it works as expected, please execute:
 Found device 0
   addr = 1d50:6108
   driver = lime
-  label = LimeSDR-USB [USB 3.0] 9060B00472038
+  label = LimeSDR-USB [USB 3.0] 9081C05C32C37
   media = USB 3.0
-  module = STREAM
+  module = FX3
   name = LimeSDR-USB
-  serial = 0009060B00472038
-```
-
-To verify that your LimeSDR-USB is recognized as an UHD device, please execute:
-
-`uhd_find_devices`
-
-You should expect an output similar to:
+  serial = 0009081C05C32C37
 
 ```
-linux; GNU C++ version 6.3.0 20170406; Boost_106200; UHD_003.010.002.000-release
 
---------------------------------------------------
--- UHD Device 0
---------------------------------------------------
-Device Address:
-    addr: 1d50:6108
-    driver: lime
-    label: LimeSDR-USB [USB 3.0] 9060B00472038
-    media: USB 3.0
-    module: STREAM
-    name: LimeSDR-USB
-    serial: 0009060B00472038
-    type: soapy
-```
 
 ## Installing osmo-nitb
 
@@ -169,12 +147,10 @@ https://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_18.
 To add the Osmocom repository, please execute the following steps:
 
 ```
-wget --https-only https://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_18.04/Release.key
-sha256sum Release.key
-# verify the SHA256 sum with the one on https://osmocom.org/projects/cellular-infrastructure/wiki/Nightly_Builds
+wget --https-only https://download.opensuse.org/repositories/network:/osmocom:/latest/xUbuntu_18.04/Release.key
 sudo apt-key add Release.key
 sudo su
-echo "deb http://download.opensuse.org/repositories/network:/osmocom:/nightly/xUbuntu_18.04/ ./" > /etc/apt/sources.list.d/osmocom-nightly.list
+echo "deb https://download.opensuse.org/repositories/network:/osmocom:/latest/xUbuntu_18.04/ ./" > /etc/apt/sources.list.d/osmocom-nightly.list
 exit
 sudo apt-get update
 sudo apt-get install osmocom-nitb osmo-bts-trx
@@ -233,40 +209,6 @@ osmo-nitb -c ./openbsc.cfg # change the path to your openbsc.cfg file
 
 osmo-bts-trx -c ./osmo-bts.cfg
 ```
-
-Basically, we first start the TRX (modem) - the `osmo-trx` process that communicates via UHD/Soapy to LimeSDR. The expected output looks similar to:
-
-```
-...
-############################################################
-############################################################
-Rx calibration using RSSI INTERNAL ON BOARD loopback
-Rx ch.A @  833 MHz, BW: 5 MHz, RF input: LNAL, PGA: 12, LNA: 9, TIA: 1
-Rx calibration: using cached values
-Rx calibration values found in cache:
-   | DC  | GAIN | PHASE
----+-----+------+------
-I: |   0 | 2047 | 0
-Q: |   0 | 2047 |
-############################################################
-Rx: 3.265 MB/s
-Tx: 3.199 MB/s
-Rx: 3.265 MB/s
-Tx: 3.265 MB/s
-Rx: 3.265 MB/s
-Tx: 3.269 MB/s
-Rx: 3.265 MB/s
-Tx: 3.260 MB/s
-Rx: 3.265 MB/s
-Tx: 3.265 MB/s
-Rx: 3.265 MB/s
-Tx: 3.269 MB/s
-...
-```
-
-Then, we can start the core network (including BSC) by executing `osmo-nitb` and providing the config file.
-
-Finally, we can start the BTS process - `osmo-bts-trx` and providing the config file.
 
 Once the 3 processes are running, please select `2G only` or similar on your mobile and search for networks. Hopefully, you will see the network and you can now try to attach to it.
 
