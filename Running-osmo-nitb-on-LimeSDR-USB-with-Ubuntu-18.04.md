@@ -150,11 +150,21 @@ To add the Osmocom repository, please execute the following steps:
 wget --https-only https://download.opensuse.org/repositories/network:/osmocom:/latest/xUbuntu_18.04/Release.key
 sudo apt-key add Release.key
 sudo su
-echo "deb https://download.opensuse.org/repositories/network:/osmocom:/latest/xUbuntu_18.04/ ./" > /etc/apt/sources.list.d/osmocom-nightly.list
+echo "deb https://download.opensuse.org/repositories/network:/osmocom:/latest/xUbuntu_18.04/ ./" > /etc/apt/sources.list.d/osmocom-latest.list
 exit
+
 sudo apt-get update
 sudo apt-get install osmocom-nitb osmo-bts-trx osmo-trx-lms
+
+# You will need to manually stop and disable the osmo-bts-trx or the ports will be occupied by this service.
+# You might also need to reboot to make it affective
+sudo systemctl stop osmo-bts-trx
+sudo systemctl disable osmo-bts-trx
+
+# Select LimeSDR or UHF by renaming the default config file. 
 sudo mv /etc/osmocom/osmo-trx-lms.cfg /etc/osmocom/osmo-trx.cfg
+
+# Optional: I have prepared 3 config files for your reference, you don't have to use these files.
 git clone https://github.com/Ghost-Assassin/sdr.git
 sudo cp ./sdr/osmo-nitb-limesdr/* /etc/osmocom/
 ```
