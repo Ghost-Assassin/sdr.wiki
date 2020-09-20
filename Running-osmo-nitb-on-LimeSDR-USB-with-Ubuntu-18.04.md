@@ -153,7 +153,10 @@ sudo su
 echo "deb https://download.opensuse.org/repositories/network:/osmocom:/latest/xUbuntu_18.04/ ./" > /etc/apt/sources.list.d/osmocom-nightly.list
 exit
 sudo apt-get update
-sudo apt-get install osmocom-nitb osmo-bts-trx osmo-trx
+sudo apt-get install osmocom-nitb osmo-bts-trx osmo-trx-lms
+sudo mv /etc/osmocom/osmo-trx-lms.cfg /etc/osmocom/osmo-trx.cfg
+git clone https://github.com/Ghost-Assassin/sdr.git
+sudo cp ./sdr/osmo-nitb-limesdr/* /etc/osmocom/
 ```
 
 We are installing two Osmocom packages:
@@ -203,11 +206,11 @@ Please note the following lines:
 Now we are finally ready to run the network! Please execute in the given order.
 
 ```
-sudo osmo-trx-lme# root needed for thread options set by the process
+sudo osmo-trx-lms -C /etc/osmocom/osmo-trx.cfg # root needed for thread options set by the process
 
-osmo-nitb -c ./openbsc.cfg # change the path to your openbsc.cfg file
+osmo-nitb -c /etc/osmocom/openbsc.cfg # change the path to your openbsc.cfg file
 
-osmo-bts-trx -c ./osmo-bts.cfg
+osmo-bts-trx -c /etc/osmocom/osmo-bts.cfg
 ```
 
 Once the 3 processes are running, please select `2G only` or similar on your mobile and search for networks. Hopefully, you will see the network and you can now try to attach to it.
