@@ -153,7 +153,7 @@ sudo su
 echo "deb https://download.opensuse.org/repositories/network:/osmocom:/latest/xUbuntu_18.04/ ./" > /etc/apt/sources.list.d/osmocom-nightly.list
 exit
 sudo apt-get update
-sudo apt-get install osmocom-nitb osmo-bts-trx
+sudo apt-get install osmocom-nitb osmo-bts-trx osmo-trx
 ```
 
 We are installing two Osmocom packages:
