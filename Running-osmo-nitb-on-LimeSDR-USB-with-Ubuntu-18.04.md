@@ -196,7 +196,7 @@ Please note the following lines:
 
 `arfcn 172` - the ARFCN option selects which channel in the configured band the network is going to use, please see below
 
-In order to select a correct ARFCN value, please use an ARFCN calculator, e.g. : http://niviuk.free.fr/gsm_band.php
+In order to select a correct ARFCN value, please use an ARFCN calculator, e.g. : https://www.sqimway.com/gsm_band.php
 
 ## Configuring osmo-bts-trx
 
