@@ -55,7 +55,7 @@ The following paragraphs describe the steps needed on the machine that's going t
 
 Not mandatory but suggested to install the following packages:
 
-`sudo apt-get install git g++ gcc make`
+`sudo apt-get install git g++ gcc make python3 python3-pip`
 
 ## USB rules for udev
 
